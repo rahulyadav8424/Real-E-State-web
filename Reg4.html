@@ -1,0 +1,220 @@
+<html>
+<head>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/owl.carousel.min.css" rel="stylesheet">
+<link href="css/aos.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="icofont/icofont.min.css" rel="stylesheet">
+<link href="Boot3Lib/css/hover-min.css" rel="stylesheet">
+<link href="Boot3Lib/css/bootstrap.min.css" rel="stylesheet">
+<script src="Boot3Lib/js/jquery.js"></script>
+<script src="Boot3Lib/js/bootstrap.min.js"></script>
+<style>
+.input-box{
+position:relative;
+width:100%;
+}
+</style>
+</head>
+<body>
+<div class="container-fluid">
+<div class="row">
+<div class="col-sm-12" style="background-image:url('home24.jpeg');background-size:cover;">
+<div style="min-height:100vh;background:rgba(0,0,0,0.5)"><br><br>
+<div class="row">
+<div class="col-sm-2"></div>
+<div class="col-sm-8" style="min-height:750px;background:rgba(255,255,255,0.15);border:2px solid rgba(212,175,55,0.35);border-radius:20px"><br>
+<div class="row">
+<div class="col-sm-1"></div>
+<div class="col-sm-10" style="min-height:700px;background:rgba(255,255,255,0.12);background:rgba(255,255,255,0.15);border:1px solid rgba(212,175,55,0.35);border-radius:20px">
+<h5 style="text-align:center;color:#D4AF37">ROYAL E-STATES</h5>
+<h4 style="text-align:center;color:#D4AF37;font-weight:900">Inquiry</h4>
+<h2 style="text-align:center;color:white;font-weight:800">Property Inquiry<span><h5 style="text-align:center;color:white;font-weight:400">Interested in this property ? Fill out the form below and our team will contact you<br>within 24 hours.</h5></span><h2>
+<h4 style="color:white;font-weight:700">Full Name:</h4>
+<div class="input-group">
+<span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+<input type="text"placeholder="Enter your full Name"class="form-control">
+</div>
+<h4 style="color:white;font-weight:700">Phone:</h4>
+<div class="input-group">
+<span class="input-group-addon"><i class="icofont icofont-phone"></i></span>
+<input type="text"placeholder="Enter your phone number"class="form-control">
+</div>
+<h4 style="color:white;font-weight:700">Email:</h4>
+<div class="input-group">
+<span class="input-group-addon"><i class="icofont icofont-email"></i></span>
+<input type="text"placeholder="Enter your Email"class="form-control">
+</div>
+<h4 style="color:white;font-weight:700">Property Type</h4>
+<div class="input-group">
+<span class="input-group-addon"><i class="icofont icofont-building"></i></span>
+ <select class="form-control">
+    <option style="color:black;">Select Property Type</option>
+    <option style="color:black;">Villa</option>
+    <option style="color:black;">Apartment</option>
+    <option style="color:black;">Other</option>
+  </select>
+</div>
+<h4 style="color:white;font-weight:700">Budget:</h4>
+<div class="input-group">
+<span class="input-group-addon"><i class="icofont icofont-money-bag"></i></span>
+<input type="text"placeholder="Enter your Budget"class="form-control">
+</div>
+<div style="position:relative; width:100%; margin-top:15px;">
+  <i class="icofont icofont-gender" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:white;"></i>
+</div>
+<h4 style="color:white;font-weight:700">Message:</h4>
+<div class="input-group">
+<span class="input-group-addon"><i class="icofont icofont-comment"></i></span>
+<input type="text"placeholder="Enter message"class="form-control">
+</div>
+<br>
+<button type="text" class="form-control" style="background:#F7C948"><i class="icofont icofont-ui-calendar" style="font-size:20px;font-weight:900"></i>&nbsp;&nbsp;&nbsp;<span style="font-weight:800">Book a Viewing</span></button>
+</div>
+<div class="col-sm-1"></div>
+</div>
+</div>
+<div class="col-sm-2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/counterup.min.js"></script>
+<script src="js/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+================================
+Create Table Student(
+S_Id int primary key Identity (1,1),
+S_Name Varchar(50),
+S_Email_Id Varchar(220),
+S_Mobile_Number varchar(20),
+S_Profile varchar(max),
+Choice varchar(20)
+)
+select * from Student;
+Create Procedure Crudoperation(
+@S_Id int Null,
+@S_Name Varchar(50),
+@S_Email_Id Varchar(220),
+@S_Mobile_Number varchar(20),
+@S_Profile varchar(max),
+@Choice varchar(20)
+)
+as
+If @Choice='Insert'
+begin
+Insert Into Student(S_Name,S_Email_Id,S_Mobile_Number,S_Profile)values(@S_Name,@S_Email_Id,@S_Mobile_Number,
+@S_Profile);
+end
+if @Choice='Update'
+begin
+Update Student set S_Name=@S_Name,S_Email_Id=@S_Email_Id,S_Mobile_Number=@S_Mobile_Number,S_Profile=
+@S_Profile where S_Id=@S_Id;
+end
+if @Choice='Delete'
+begin
+Delete from Student where S_Id=@S_Id;
+end
+exec Crudoperation @S_Id=3,@S_Name='Divyansh Mishra',@S_Email_Id='raviyadav@gmail.com',@S_Mobile_Number
+='91980255555',
+@S_Profile='Engineer',@Choice='Update';
+go
+select * from Student;
+delete from Student where S_Id=2;
+create procedure ShowRecord
+as
+select * from Student;
+Create procedure SingalshowRecord1
+@S_id int null
+as
+select * from student where S_Id=@S_id;
+select * from Student where @S_id=1;
+exec SingalshowRecord1 @S_id=1;
+create procedure Deleterecord
+@S_id Int Null
+as
+Delete from Student where S_id=@S_id;
+exec Deleterecord @S_id=3;
+create procedure alterTable
+as
+Alter table Student add cloumn_Name DataType;
+exec alterTable add @S_Fee money;
+alter table student add S_fee money;
+====================
+============
+=====
+==
+=
+Create Table Student(
+S_Id int primary key identity(1,1),
+S_Name Varchar(50),
+S_Mobile Varchar(20),
+S_Email Varchar(220),
+S_Profile varchar(40),
+Choice Varchar(30)
+);
+Select * from Student;
+Create Procedure CrudOperation(
+@S_Id int null,
+@S_Name Varchar(50),
+@S_Mobile Varchar(20),
+@S_Email Varchar(220),
+@S_Profile varchar(40),
+@Choice Varchar(30)
+)
+as
+if @Choice='Insert'
+begin
+Insert Into Student(S_Name,S_Mobile,S_Email,S_Profile)Values(@S_Name,@S_Mobile,@S_Email,@S_Profile);
+end
+if @Choice='Update'
+begin
+Update Student set S_Name=@S_Name,S_Mobile=@S_Mobile,S_Email=@S_Email,S_Profile=@S_Profile where
+S_Id=@S_Id;
+end
+if @Choice='Delete'
+begin
+Delete From Student where S_Id=@S_Id;
+end
+exec CrudOperation @S_id=0,@S_Name='Ravi Yadav',@S_Mobile='9695504038',@S_Email='raviyadav@gmail.com',
+@S_Profile='Engineer',@Choice='Insert';
+exec CrudOperation @S_id=11,@S_Name='Abhinav Mishra',@S_Mobile='9695504038',@S_Email='raviyadav@gmail.com',
+@S_Profile='Engineer',@Choice='Update';
+exec CrudOperation @S_id=11,@S_Name='Abhinav Mishra',@S_Mobile='9695504038',@S_Email='raviyadav@gmail.com',
+@S_Profile='Engineer',@Choice='Delete';
+Create procedure AllShowRecord
+as
+Select * from Student;
+exec AllShowRecord;
+Create procedure SingalShowRecord
+@S_id int
+as
+select * from Student where S_Id=@S_id;
+exec SingalShowRecord @S_id=10;
+exec AllShowRecord;
+Create table Course(
+S_Id int foreign key(S_Id)
+references Student(S_Id),
+C_Fee varchar(10),
+S_Branch VArchar(50)
+)
+select * from Course;
+Insert Into Course values(5,'65,000','CSE'),(6,'65,000','CSE'),(7,'65,000','CSE'),(8,'65,000','CSE'),
+(9,'65,000','CSE'),(10,'65,000','CSE');
+go
+select * from Course;
+go
+select * from Student;
+Select * From Student Demo , Course Demo2 where Demo.S_Id=Demo2.S_Id;
+select Demo.S_Id,C_Fee From Student Demo,Course Demo2 where Demo.S_Id=Demo2.S_Id;
+Select * from Student Inner Join Course on Student.S_Id=Course.S_Id;
+Select Demo.S_Name,S_Branch From Student as Demo Inner join Course as Demo2 on Demo.S_Id=Demo2.S_Id;
+Select Object.S_Mobile, from Student demo left join course deom2 on deom.S_Id=demo2.S_Id;
